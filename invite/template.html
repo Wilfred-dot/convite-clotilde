@@ -138,6 +138,10 @@ section{padding-block:4.5rem}
 .k i:nth-child(1){background:linear-gradient(90deg,transparent,rgba(120,120,128,.20),transparent)}
 .k i:nth-child(2){background:linear-gradient(90deg,transparent,rgba(70,70,76,.22),transparent)}
 .k i:nth-child(3){background:linear-gradient(90deg,transparent,rgba(95,95,102,.16),transparent)}
+.w,.fab.w{background:linear-gradient(135deg,#fffdf8,#f1ece1 55%,#fbf8f1)}
+.w i:nth-child(1){background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.w i:nth-child(2){background:linear-gradient(90deg,transparent,rgba(222,214,198,.55),transparent)}
+.w i:nth-child(3){background:linear-gradient(90deg,transparent,rgba(255,250,238,.8),transparent)}
 .p,.fab.p{background:linear-gradient(135deg,#c7f3e6,#9be5cf 55%,#b3efdd)}
 .p i:nth-child(1){background:linear-gradient(90deg,transparent,rgba(241,254,250,.9),transparent)}
 .p i:nth-child(2){background:linear-gradient(90deg,transparent,rgba(92,188,159,.45),transparent)}
@@ -228,6 +232,7 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
     <p class="cv-age">75 Anos</p>
     <p class="cv-to">Convite para</p>
     <p class="cv-guest" id="g1">Convidado(a)</p>
+    <p class="mini" id="gp1" style="display:none;margin-top:.5rem"></p>
   </div>
   <svg class="ribbon" id="rib" aria-hidden="true">
     <path pathLength="1" stroke="url(#rb)" stroke-width="10" stroke-opacity=".85"/>
@@ -254,6 +259,7 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
     <p class="hero-el disp it" style="margin-top:.7rem;font-size:1.3rem;color:var(--champagne);transition-delay:1.5s">Celebra connosco os 75 anos da nossa Clotilde</p>
     <p class="hero-el mini" style="margin-top:1.5rem;transition-delay:1.7s">Convite para</p>
     <p class="hero-el disp it" id="g2" style="margin-top:.3rem;font-size:1.8rem;color:var(--rose);line-height:1.3;transition-delay:1.8s">Convidado(a)</p>
+    <p class="hero-el mini" id="gp2" style="display:none;margin-top:.4rem;transition-delay:1.9s"></p>
   </header>
 
   <section>
@@ -287,27 +293,31 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
     <p class="lab">Programa</p>
     <h2>O dia, hora a hora</h2>
     <ul class="vl" id="prog">
-      <li><span class="dt"></span><span class="tm">12h30</span><span class="tt">Recepção</span><span class="muted">Foto com a aniversariante</span></li>
-      <li><span class="dt"></span><span class="tm">13h30</span><span class="tt">Discurso e oração</span><span class="muted">Palavras de gratidão e bênçãos</span></li>
-      <li><span class="dt"></span><span class="tm">13h40</span><span class="tt">Almoço</span><span class="muted">Todos à mesa</span></li>
-      <li><span class="dt"></span><span class="tm">15h30</span><span class="tt">Corte do bolo</span><span class="muted">Parabéns à nossa Clotilde</span></li>
-      <li><span class="dt"></span><span class="tm">16h00</span><span class="tt">Abertura de sala</span><span class="muted">Entramos na festa</span></li>
-      <li><span class="dt"></span><span class="tm">17h00</span><span class="tt">Convívio</span><span class="muted">Animação e brincadeiras diversas</span></li>
+      <li><span class="dt"></span><span class="tm">12h30</span><span class="tt">Recepção dos convidados</span><span class="muted">Fotos com a aniversariante</span></li>
+      <li><span class="dt"></span><span class="tm">13h00</span><span class="tt">Oração</span><span class="muted">Discurso de boas-vindas</span></li>
+      <li><span class="dt"></span><span class="tm">13h15</span><span class="tt">Almoço servido</span></li>
+      <li><span class="dt"></span><span class="tm">14h45</span><span class="tt">Homenagens</span><span class="muted">Vídeos e mensagens</span></li>
+      <li><span class="dt"></span><span class="tm">15h40</span><span class="tt">Preparação do bolo</span></li>
+      <li><span class="dt"></span><span class="tm">16h00</span><span class="tt">Corte de bolo</span><span class="muted">Muitas surpresas</span></li>
+      <li><span class="dt"></span><span class="tm">16h40</span><span class="tt">Discurso da aniversariante</span><span class="muted">Fotos com a serenata</span></li>
+      <li><span class="dt"></span><span class="tm">17h00</span><span class="tt">Brincadeiras, jogos e concursos</span></li>
+      <li><span class="dt"></span><span class="tm">17h45</span><span class="tt">Abertura da pista</span><span class="muted">Animação</span></li>
+      <li><span class="dt"></span><span class="tm">19h00</span><span class="tt">Entrega de brindes</span></li>
+      <li><span class="dt"></span><span class="tm">19h30</span><span class="tt">Lanche</span><span class="muted">Convívio final</span></li>
+      <li><span class="dt"></span><span class="tm">20h30</span><span class="tt">Foto de família</span><span class="muted">Fim da festa</span></li>
     </ul>
   </section>
 
   <section id="loc">
     <p class="lab">Local</p>
-    <ul class="vl" id="locl">
-      <li><span class="dt"></span><span class="mini">Bairro</span><span class="v">Bairro do Aeroporto</span></li>
-      <li><span class="dt"></span><span class="mini">Entrada</span><span class="v">Entrada do Machute</span></li>
-      <li class="casa"><span class="dt"></span><span class="mini" style="position:relative;z-index:1">Casa</span><span class="v">Casa da Celia</span></li>
+    <h2>Salão de Festas July</h2>
+    <p class="copy" style="margin-top:.6rem">1º andar, por cima da Farmácia July</p>
+    <p class="mini" style="margin-top:3rem">Como chegar</p>
+    <ul class="vl" id="locl" style="margin-top:1.4rem">
+      <li><span class="dt"></span><span class="tm">1</span><span class="tt">Segue em direcção à Chota</span></li>
+      <li><span class="dt"></span><span class="tm">2</span><span class="tt">Atravessa o semáforo do Manganhe</span></li>
+      <li><span class="dt"></span><span class="tm">3</span><span class="tt">Do lado esquerdo, logo a seguir, está a Farmácia July</span><span class="muted">O salão fica mesmo por cima</span></li>
     </ul>
-    <div style="margin-top:3.2rem">
-      <p class="mini">Localização</p>
-      <p class="copy" style="margin-top:.75rem">Abre o mapa para ver o caminho até à casa.</p>
-      <div class="stack"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=-19.788026117269208,34.893501576364365" target="_blank" rel="noopener">Localização</a></div>
-    </div>
     <div class="hr"></div>
     <div>
       <p class="lab">Hora</p>
@@ -315,6 +325,15 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
       <p class="punct">Pedimos pontualidade.</p>
     </div>
     <div class="hr" style="margin-bottom:0"></div>
+  </section>
+
+  <section id="dress">
+    <p class="lab">Dress code</p>
+    <h2>Branco</h2>
+    <div class="sw-row">
+      <div class="swb"><span class="sw w"><i></i><i></i><i></i></span></div>
+    </div>
+    <p class="copy" style="margin-top:1.25rem">O dress code é branco.</p>
   </section>
 
   <section>
@@ -336,7 +355,7 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
   <section>
     <p class="lab">Contactos</p>
       <p class="copy" style="margin-top:1rem">Dúvidas? Liga para um destes números.</p>
-      <p class="copy" style="margin-top:.5rem">Se precisares de direcções para chegar à casa, fala com elas.</p>
+      <p class="copy" style="margin-top:.5rem">Se precisares de direcções para chegar ao salão, fala com elas.</p>
       <div class="stack">
         <a class="btn" href="tel:+258860466777">Celia · 86 046 6777</a>
         <a class="btn" href="tel:+258875112320">Ita · 87 511 2320</a>
@@ -358,7 +377,7 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
 
 <script>
 (function(){
-  var G="__GUEST__";
+  var G="__GUEST__",PP=__PEOPLE__;
   var START=Date.parse("2026-12-27T12:30:00+02:00");
   var $=function(id){return document.getElementById(id)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var wa=function(p,t){return "https://wa.me/"+p+"?text="+encodeURIComponent(t)};
@@ -370,8 +389,10 @@ footer a{color:var(--champagne);text-underline-offset:3px;text-decoration-color:
   else if(slug){var small={de:1,da:1,do:1,das:1,dos:1,e:1};name=slug.split("-").filter(Boolean).map(function(w,i){return i>0&&small[w]?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(" ")}
   var has=!!name;if(!has)name="Convidado(a)";
   $("g1").textContent=name;$("g2").textContent=name;
+  var pp=has&&PP>1?PP:0;
+  if(pp){["gp1","gp2"].forEach(function(i){$(i).textContent="Válido para "+pp+" pessoas";$(i).style.display=""})}
   var who=has?"Sou "+name+" e ":"";
-  $("yes").href=wa("258875112320","Olá! "+who+"confirmo a minha presença no aniversário de 75 anos da Dona Clotilde, domingo, 27/12. Parabéns e muitas bênçãos! 🎉");
+  $("yes").href=wa("258875112320","Olá! "+who+"confirmo a minha presença no aniversário de 75 anos da Dona Clotilde, domingo, 27/12."+(pp?" Seremos "+pp+" pessoas.":"")+" Parabéns e muitas bênçãos! 🎉");
   $("no").href=wa("258875112320","Olá! "+who+"infelizmente não poderei comparecer no aniversário da Dona Clotilde, domingo, 27/12. Desejo-lhe muitas bênçãos, saúde e alegria!");
 
   /* texto grande, a ocupar a largura */

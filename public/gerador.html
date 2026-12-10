@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Gerador de convites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--tx:#f3e6dc;--mut:rgba(243,230,220,.62);--card:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));--line:rgba(216,185,138,.3);--acc:#d8b98a;--hc:#ecd29c;--mint:#b9e9d2;--in:rgba(0,0,0,.25);--ok:#7fd8b3;--bad:#f0a3a3;--box:#06261e;
+--bg:radial-gradient(120% 70% at 15% 0%,#14705a 0%,transparent 60%),radial-gradient(90% 60% at 100% 35%,#0b4a3b 0%,transparent 65%),radial-gradient(120% 80% at 30% 105%,#0e5a47 0%,transparent 60%),#04201a;color-scheme:dark}
+[data-theme=light]{--tx:#0d2a22;--mut:rgba(13,42,34,.62);--card:#fff;--line:rgba(15,90,71,.22);--acc:#8c6a2e;--hc:#0f5a47;--mint:#0f6b52;--in:#f4f7f3;--ok:#0f7a5a;--bad:#b3402f;--box:#fbfcfa;
+--bg:radial-gradient(100% 60% at 10% 0%,#d8ebe1 0%,transparent 60%),#eef3ee;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;background:var(--bg) fixed;color:var(--tx);font:300 16px/1.55 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2{font:400 34px/1.1 "Bodoni Moda",Georgia,serif;color:var(--hc)}
+h2{font-size:26px}
+.mut{color:var(--mut)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:110px}
+::placeholder{color:var(--mut);opacity:.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;font:400 15px Jost,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;color:var(--tx);background:none;border:1px solid var(--acc)}
+.btn:hover{background:rgba(216,185,138,.14)}
+.btn.g{background:linear-gradient(180deg,#f1d9a8,#c9a46c);color:#04201a;font-weight:500;border-color:transparent}
+.btn.s{min-height:38px;padding:0 14px;font-size:14px}
+.btn.d{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{display:block;margin:0 0 6px;font:500 13px Jost;letter-spacing:.04em;color:var(--mut)}
+/* login */
+#login{min-height:100svh;display:grid;place-items:center;padding:24px}
+#login .glass{width:min(380px,100%);padding:34px 26px;text-align:center}
+#login h1{margin-bottom:6px}
+#login form{margin-top:24px;display:grid;gap:14px;text-align:left}
+#login .ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+#err{color:var(--bad);font-size:14px;min-height:20px;text-align:center}
+/* app */
+.top{max-width:720px;margin:auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font:italic 400 20px "Bodoni Moda",serif;color:var(--hc)}
+.thbtn{position:fixed;top:12px;right:12px;z-index:30}
+#login .thbtn{position:fixed}
+main{max-width:720px;margin:auto;padding:12px 18px 90px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.stats div{padding:12px 4px;text-align:center}
+.stats b{display:block;font:400 28px/1.1 "Bodoni Moda",serif;color:var(--hc)}
+.stats span{font-size:12px;color:var(--mut)}
+section{margin-top:28px}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 12px}
+.chips{display:flex;gap:8px;margin:12px 0}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--tx);font:400 14px Jost;cursor:pointer}
+.chip.on{background:var(--acc);color:#04201a;border-color:var(--acc)}
+ul{list-style:none;padding:0;display:grid;gap:10px;margin-top:6px}
+.card{padding:14px 16px}
+.card.sent{border-color:var(--ok)}
+.nm{font:italic 400 22px/1.25 "Bodoni Moda",serif;color:var(--mint)}
+.nm small{font:300 14px Jost;font-style:normal;color:var(--mut)}
+.lk{margin:4px 0 10px;font-size:13px;color:var(--mut);word-break:break-all}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px;cursor:pointer;color:var(--mut)}
+.chk input{width:20px;height:20px;accent-color:#2a9a78}
+.card.sent .chk{color:var(--ok)}
+.ed{display:grid;grid-template-columns:1fr 84px;gap:8px;margin-bottom:10px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+details{padding:0}
+summary{padding:14px 16px;cursor:pointer;font:400 17px Jost;list-style:none}
+summary::after{content:"+";float:right}
+details[open] summary::after{content:"–"}
+.dbody{padding:0 16px 16px;display:grid;gap:14px}
+.ckl{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ckl input{width:20px;height:20px;margin-top:2px;accent-color:#2a9a78}
+/* modal */
+#md{position:fixed;inset:0;z-index:50;background:rgba(2,12,9,.72);display:grid;place-items:center;padding:14px;overflow:auto}
+#md .box{width:min(560px,100%);max-height:94svh;overflow:auto;background:var(--box);border:1px solid var(--line);border-radius:22px;padding:22px 20px;position:relative}
+#md .x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--tx);font-size:20px;cursor:pointer}
+#md h2{margin-bottom:12px;padding-right:40px}
+.seg{display:flex;border:1px solid var(--acc);border-radius:999px;overflow:hidden;margin:16px 0 12px}
+.seg button{flex:1;min-height:40px;border:0;background:none;color:var(--tx);font:400 15px Jost;cursor:pointer}
+.seg .on{background:var(--acc);color:#04201a}
+.mock{border-radius:16px;border:1px solid var(--line);padding:22px 12px;text-align:center;background:linear-gradient(100deg,#04150f,#0f6a52 38%,#094536 62%,#04150f);color:#f3e6dc}
+.mock i{display:block;font:400 28px/1.1 "Great Vibes",cursive;color:#d8b98a}
+.mock b{display:block;font:500 40px/1 "Bodoni Moda",serif;color:#e8cf9b}
+.mock span{display:block;font:400 13px "Bodoni Moda",serif;letter-spacing:.4em;margin:6px 0 14px}
+.mock em{display:block;font:300 11px Jost;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.mock strong{display:block;font:italic 400 24px "Bodoni Moda",serif;color:#b9e9d2}
+.mock small{display:block;font:300 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:#d8b98a;margin-top:2px}
+ol.steps{padding-left:20px;display:grid;gap:10px}
+#printSheet{background:#fff;color:#111;padding:6px 2px;font:400 14px/1.4 Jost,sans-serif}
+#printSheet h1{font:400 26px "Bodoni Moda",serif;color:#0f5a47}
+#printSheet p{color:#444;margin:2px 0 12px}
+#printSheet table{width:100%;border-collapse:collapse}
+#printSheet th,#printSheet td{border-bottom:1px solid #ccc;padding:7px 6px;text-align:left}
+#printSheet th{font-weight:500;border-bottom:2px solid #0f5a47}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#0f5a47;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;max-width:90vw;text-align:center}
+@media(max-width:420px){.stats b{font-size:24px}.btn{padding:0 16px}}
+@media print{
+  body>*:not(#md){display:none!important}
+  body{background:#fff!important}
+  #md{position:static!important;background:none!important;padding:0!important;display:block!important}
+  #md .box{border:0!important;max-height:none!important;overflow:visible!important;padding:0!important;background:#fff!important}
+  #md .x,.noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<button class="btn s thbtn" id="th1" aria-label="Mudar entre modo claro e escuro"></button>
+
+<div id="login">
+  <div class="glass">
+    <h1>Convites</h1>
+    <p class="mut">75 anos da Clotilde</p>
+    <form id="lf" autocomplete="off">
+      <div><label class="lab" for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" placeholder="Escreve a senha"></div>
+      <label class="ck"><input id="rm" type="checkbox" checked> Manter sessão neste telemóvel</label>
+      <button class="btn g" type="submit">Entrar</button>
+      <p id="err" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><b>Convites · Clotilde 75</b><div class="row" style="margin-right:112px"><button class="btn s" id="hp">Ajuda</button><button class="btn s" id="lo">Sair</button></div></div>
+  <main>
+    <h1>Gerador de convites</h1>
+    <p class="hint">Cada convidado recebe o seu próprio link. A lista fica guardada neste telemóvel.</p>
+
+    <div class="stats">
+      <div class="glass"><b id="s1">0</b><span>convidados</span></div>
+      <div class="glass"><b id="s2">0</b><span>pessoas</span></div>
+      <div class="glass"><b id="s3">0</b><span>enviados</span></div>
+      <div class="glass"><b id="s4">0</b><span>por enviar</span></div>
+    </div>
+
+    <section>
+      <h2>Adicionar convidados</h2>
+      <p class="hint">Um por linha: <b>nome, número de pessoas</b>. Sem número, conta como 1.</p>
+      <textarea id="ta" placeholder="Malo & Esposa, 2&#10;Maria João da Silva, 1&#10;Família Sitoe, 5"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn g" id="add">Adicionar à lista</button><span id="addmsg" class="hint" style="margin:0"></span></div>
+    </section>
+
+    <section>
+      <h2>Lista de convidados</h2>
+      <input id="q" type="text" placeholder="Procurar convidado" style="margin-top:12px" aria-label="Procurar convidado">
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="all">Todos</button><button class="chip" data-f="todo">Por enviar</button><button class="chip" data-f="sent">Enviados</button>
+      </div>
+      <button class="btn s" id="pv">Ver lista para imprimir</button>
+      <ul id="list"></ul>
+    </section>
+
+    <section>
+      <details class="glass">
+        <summary>Definições e mensagens</summary>
+        <div class="dbody">
+          <div><label class="lab" for="m1">Mensagem do convite (podes mudar)</label><textarea id="m1" rows="5"></textarea></div>
+          <div><label class="lab" for="m2">Mensagem de lembrete</label><textarea id="m2" rows="5"></textarea></div>
+          <p class="hint" style="margin:0">Escreve <b>{saudacao}</b> para "Bom dia / Boa tarde / Boa noite" automático, <b>{nome}</b> para o nome do convidado e <b>{link}</b> para o link do convite.</p>
+          <div class="row"><button class="btn s" id="r1">Repor mensagem do convite</button><button class="btn s" id="r2">Repor lembrete</button></div>
+          <label class="ckl"><input type="checkbox" id="sh"><span>Link curto: usa só o primeiro nome (ex.: /c/malo). Se dois convidados tiverem o mesmo primeiro nome, o gerador usa automaticamente o nome completo nesses dois, para nunca haver links repetidos.</span></label>
+          <div><label class="lab" for="bs">Endereço do site</label><input id="bs" type="text" inputmode="url"></div>
+          <div class="row"><button class="btn s" id="cl">Copiar lista (cópia de segurança)</button><button class="btn s d" id="cx">Apagar toda a lista</button></div>
+          <div id="cxq" class="row" hidden><span>Apagar todos os convidados?</span><button class="btn s d" id="cxy">Sim, apagar</button><button class="btn s" id="cxn">Não</button></div>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<div id="md" hidden><div class="box"><button class="x" aria-label="Fechar">×</button><div id="mb"></div></div></div>
+<div id="toast" hidden></div>
+
+<script>
+(function(){
+var SENHA="clotilde75"; /* <- muda aqui a senha */
+var DEF_BASE="https://convite-clotilde-75.vercel.app";
+var DEF_INV="{saudacao}, {nome}! ✨ Estás convidado(a) para celebrar os 75 anos da Dona Clotilde, no domingo, 27 de Dezembro, às 12h30. Abre o teu convite: {link}";
+var DEF_REM="{saudacao}, {nome}! 💚 Lembrete: amanhã é a festa dos 75 anos da Dona Clotilde, às 12h30, no Salão de Festas July (1º andar, por cima da Farmácia July). Não te esqueças do presente! Convite e localização: {link}";
+var SMALL={de:1,da:1,do:1,das:1,dos:1,e:1};
+var $=function(i){return document.getElementById(i)};
+var S={guests:[],inv:DEF_INV,rem:DEF_REM,short:false,base:"",theme:"dark"},filter="all",q="",editId=null,delId=null,tt;
+
+function load(){try{var d=JSON.parse(localStorage.getItem("cc75")||"{}");for(var k in d)if(k in S)S[k]=d[k]}catch(e){}}
+function save(){try{localStorage.setItem("cc75",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},2200)}
+function copy(t,ok){var done=function(){toast(ok||"Copiado")},fb=function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();done()};try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
+
+/* tema */
+function theme(){document.documentElement.setAttribute("data-theme",S.theme);$("th1").textContent=S.theme==="dark"?"☀ Modo claro":"☾ Modo escuro"}
+$("th1").onclick=function(){S.theme=S.theme==="dark"?"light":"dark";theme();save()};
+
+/* links */
+function defBase(){return /^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname)?location.origin:DEF_BASE}
+function base(){return (S.base||defBase()).replace(/\/+$/,"")}
+function slugify(n){return n.trim().toLowerCase().replace(/&/g," e ").replace(/[^\p{L}\p{N}\s-]/gu,"").replace(/\s+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"")}
+function nice(s){return s.split("-").filter(Boolean).map(function(w,i){return i>0&&SMALL[w]?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(" ")}
+function slugOf(g){var full=slugify(g.name);if(S.short){var f=full.split("-")[0];if(S.guests.filter(function(x){return slugify(x.name).split("-")[0]===f}).length===1)return f}return full}
+function linkOf(g){return base()+"/c/"+encodeURIComponent(slugOf(g))+(g.people>1?"?p="+g.people:"")}
+function hi(){var h=new Date().getHours();return h<12?"Bom dia":h<19?"Boa tarde":"Boa noite"}
+function fill(t,g){return t.replace(/\{saudacao\}/g,hi()).replace(/\{nome\}/g,g.name).replace(/\{link\}/g,linkOf(g))}
+function byId(id){return S.guests.filter(function(g){return g.id===id})[0]}
+
+/* login */
+function showApp(){$("login").hidden=true;$("app").hidden=false;render()}
+function authed(){try{return localStorage.getItem("cc75a")==="1"||sessionStorage.getItem("cc75a")==="1"}catch(e){return false}}
+$("lf").onsubmit=function(e){e.preventDefault();
+  if($("pw").value.trim()===SENHA){try{($("rm").checked?localStorage:sessionStorage).setItem("cc75a","1")}catch(x){}$("pw").value="";$("err").textContent="";showApp()}
+  else{$("err").textContent="Senha incorreta. Tenta outra vez.";$("pw").select()}};
+$("lo").onclick=function(){try{localStorage.removeItem("cc75a");sessionStorage.removeItem("cc75a")}catch(e){}$("app").hidden=true;$("login").hidden=false};
+
+/* adicionar */
+function parse(text){var out=[];text.split("\n").forEach(function(l){l=l.trim();if(!l)return;var m=l.match(/^(.*?)\s*[,;]\s*(\d{1,2})$/),n=m?m[1]:l,p=m?+m[2]:1;n=n.replace(/[,;]+$/,"").replace(/\s+/g," ").trim();if(n&&slugify(n))out.push({name:n,people:Math.max(1,p)})});return out}
+$("add").onclick=function(){
+  var items=parse($("ta").value),n=0,dup=0,seen={};
+  S.guests.forEach(function(g){seen[slugify(g.name)]=1});
+  items.forEach(function(it){var s=slugify(it.name);if(seen[s]){dup++;return}seen[s]=1;S.guests.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:it.name,people:it.people,sent:false});n++});
+  if(n)$("ta").value="";save();render();
+  $("addmsg").textContent=!items.length?"Escreve pelo menos um nome.":n+" adicionado(s)"+(dup?" · "+dup+" já existia(m)":"")};
+
+/* lista */
+function render(){
+  var G=S.guests,sent=G.filter(function(g){return g.sent}).length,ppl=G.reduce(function(a,g){return a+g.people},0);
+  $("s1").textContent=G.length;$("s2").textContent=ppl;$("s3").textContent=sent;$("s4").textContent=G.length-sent;
+  var qq=norm(q.trim()),L=G.filter(function(g){return(!qq||norm(g.name).indexOf(qq)>-1)&&(filter==="all"||(filter==="sent")===g.sent)});
+  $("list").innerHTML=L.length?L.map(card).join(""):'<li class="glass empty">'+(G.length?"Nenhum convidado encontrado.":"Ainda não há convidados. Adiciona acima.")+'</li>';
+}
+function card(g){
+  var h='<li class="glass card'+(g.sent?" sent":"")+'" data-id="'+g.id+'">';
+  if(editId===g.id){
+    return h+'<div class="ed"><input type="text" id="en" value="'+esc(g.name)+'" aria-label="Nome"><input type="text" id="ep" inputmode="numeric" value="'+g.people+'" aria-label="Pessoas"></div><div class="row"><button class="btn g s" data-a="save">Guardar</button><button class="btn s" data-a="cancel">Cancelar</button></div></li>'}
+  h+='<label class="chk"><input type="checkbox" data-a="sent"'+(g.sent?" checked":"")+'><span>'+(g.sent?"Enviado ✓":"Marcar como enviado")+'</span></label>';
+  h+='<div class="nm">'+esc(g.name)+' <small>· '+g.people+(g.people>1?" pessoas":" pessoa")+'</small></div><div class="lk">'+esc(decodeURI(linkOf(g)))+'</div>';
+  if(delId===g.id)return h+'<div class="row"><span>Apagar este convidado?</span><button class="btn s d" data-a="delyes">Sim, apagar</button><button class="btn s" data-a="delno">Não</button></div></li>';
+  return h+'<div class="row"><button class="btn g s" data-a="send">Enviar</button><button class="btn s" data-a="copy">Copiar link</button><button class="btn s" data-a="edit">Editar</button><button class="btn s d" data-a="del">Apagar</button></div></li>'}
+$("list").onclick=function(e){var b=e.target.closest("[data-a]");if(!b||b.type==="checkbox")return;var li=b.closest("li"),g=byId(li.dataset.id),a=b.dataset.a;if(!g)return;
+  if(a==="send")return openSend(g.id);
+  if(a==="copy")return copy(linkOf(g),"Link copiado");
+  if(a==="edit"){editId=g.id;delId=null;render();return $("en").focus()}
+  if(a==="cancel"){editId=null}
+  if(a==="save"){var n=$("en").value.replace(/\s+/g," ").trim(),p=parseInt($("ep").value,10)||1;
+    if(!n||!slugify(n)){toast("Escreve um nome");return}
+    if(S.guests.some(function(x){return x.id!==g.id&&slugify(x.name)===slugify(n)})){toast("Já existe um convidado com esse nome");return}
+    g.name=n;g.people=Math.max(1,p);editId=null;save()}
+  if(a==="del"){delId=g.id;editId=null}
+  if(a==="delno"){delId=null}
+  if(a==="delyes"){S.guests=S.guests.filter(function(x){return x.id!==g.id});delId=null;save()}
+  render()};
+$("list").onchange=function(e){var b=e.target;if(b.dataset.a!=="sent")return;var g=byId(b.closest("li").dataset.id);g.sent=b.checked;save();render()};
+$("q").oninput=function(){q=this.value;render()};
+$("chips").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;[].forEach.call(document.querySelectorAll(".chip"),function(x){x.classList.toggle("on",x===c)});render()};
+
+/* modal */
+function openMd(html){$("mb").innerHTML=html;$("md").hidden=false;$("md").scrollTop=0}
+function closeMd(){$("md").hidden=true;$("mb").innerHTML=""}
+$("md").onclick=function(e){if(e.target===$("md")||e.target.closest(".x"))closeMd()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("md").hidden)closeMd()});
+
+function openSend(id){
+  var g=byId(id),tab="inv",nm=nice(slugOf(g));
+  openMd('<h2>Enviar a '+esc(g.name)+'</h2><p class="hint" style="margin:0 0 10px">Assim aparece ao abrir o link:</p>'+
+   '<div class="mock"><i>Festa de Aniversário</i><b>Clotilde</b><span>75 Anos</span><em>Convite para</em><strong>'+esc(nm)+'</strong>'+(g.people>1?'<small>Válido para '+g.people+' pessoas</small>':'')+'</div>'+
+   '<div class="seg"><button data-t="inv" class="on">Convite</button><button data-t="rem">Lembrete</button></div>'+
+   '<label class="lab" for="msg">Mensagem (podes editar antes de enviar)</label><textarea id="msg" rows="7"></textarea>'+
+   '<div class="row" style="margin-top:12px"><a class="btn g" id="wa" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn" id="cm">Copiar mensagem</button><a class="btn" id="ov" target="_blank" rel="noopener">Ver convite</a></div>');
+  var msg=$("msg"),wa=$("wa");
+  function sync(){wa.href="https://wa.me/?text="+encodeURIComponent(msg.value)}
+  function setTab(t){tab=t;msg.value=fill(t==="inv"?S.inv:S.rem,g);[].forEach.call(document.querySelectorAll(".seg button"),function(b){b.classList.toggle("on",b.dataset.t===t)});sync()}
+  document.querySelector(".seg").onclick=function(e){var b=e.target.closest("button");if(b)setTab(b.dataset.t)};
+  msg.oninput=sync;setTab("inv");$("ov").href=linkOf(g);
+  $("cm").onclick=function(){copy(msg.value,"Mensagem copiada")};
+  wa.onclick=function(){if(tab==="inv"&&!g.sent){g.sent=true;save();render();toast("Marcado como enviado ✓")}}}
+
+function openHelp(){openMd('<h2>Como usar</h2><ol class="steps">'+
+ '<li><b>Escreve os convidados</b>, um por linha: nome, vírgula, número de pessoas. Exemplo: <i>Malo &amp; Esposa, 2</i>. Sem número, conta como 1.</li>'+
+ '<li>Toca em <b>Adicionar à lista</b>. A lista fica guardada neste telemóvel.</li>'+
+ '<li>Toca em <b>Enviar</b> em cada convidado: vês como o convite aparece, podes editar a mensagem e abrir o WhatsApp.</li>'+
+ '<li>Quando abres o WhatsApp, o convidado fica <b>marcado como enviado</b>. Podes tirar a marca à mão.</li>'+
+ '<li>Na véspera da festa, usa o separador <b>Lembrete</b> para enviar o aviso.</li>'+
+ '<li>Usa a <b>pesquisa</b> e os filtros para encontrar alguém. <b>Editar</b> muda o nome ou o número; <b>Apagar</b> retira da lista.</li>'+
+ '<li><b>Ver lista para imprimir</b> mostra a lista por ordem alfabética. Toca em Imprimir e escolhe "Guardar como PDF".</li>'+
+ '<li>Em <b>Definições</b> mudas o texto das mensagens, ligas o link curto e fazes cópia de segurança da lista.</li></ol>'+
+ '<p class="hint">A lista fica só neste navegador. Para mudar de telemóvel, usa "Copiar lista" nas Definições, e cola o texto no novo, no campo de adicionar.</p>')}
+$("hp").onclick=openHelp;
+
+function openPrint(){
+  var L=S.guests.slice().sort(function(a,b){return a.name.localeCompare(b.name,"pt")}),sent=L.filter(function(g){return g.sent}).length,ppl=L.reduce(function(a,g){return a+g.people},0);
+  openMd('<div id="printSheet"><h1>Lista de convidados</h1><p>75 anos da Clotilde · Domingo, 27 de Dezembro de 2026 · Casa da Celia</p>'+
+   (L.length?'<table><thead><tr><th>Nº</th><th>Nome</th><th>Pessoas</th><th>Enviado</th></tr></thead><tbody>'+L.map(function(g,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(g.name)+'</td><td>'+g.people+'</td><td>'+(g.sent?"☑":"☐")+'</td></tr>'}).join("")+'</tbody></table>':'<p>A lista está vazia.</p>')+
+   '<p style="margin-top:12px"><b>'+L.length+'</b> convidados · <b>'+ppl+'</b> pessoas · <b>'+sent+'</b> enviados</p></div>'+
+   '<div class="row noprint" style="margin-top:14px"><button class="btn g" id="pr">Imprimir / Guardar PDF</button></div>');
+  $("pr").onclick=function(){window.print()}}
+$("pv").onclick=openPrint;
+
+/* definições */
+function defs(){$("m1").value=S.inv;$("m2").value=S.rem;$("sh").checked=S.short;$("bs").value=S.base||defBase()}
+$("m1").oninput=function(){S.inv=this.value;save()};$("m2").oninput=function(){S.rem=this.value;save()};
+$("r1").onclick=function(){S.inv=DEF_INV;defs();save();toast("Mensagem reposta")};$("r2").onclick=function(){S.rem=DEF_REM;defs();save();toast("Lembrete reposto")};
+$("sh").onchange=function(){S.short=this.checked;save();render()};
+$("bs").oninput=function(){S.base=this.value.trim()===defBase()?"":this.value.trim();save();render()};
+$("cl").onclick=function(){copy(S.guests.map(function(g){return g.name+", "+g.people}).join("\n"),"Lista copiada")};
+$("cx").onclick=function(){$("cxq").hidden=false};$("cxn").onclick=function(){$("cxq").hidden=true};
+$("cxy").onclick=function(){S.guests=[];save();render();$("cxq").hidden=true;toast("Lista apagada")};
+
+load();theme();defs();
+if(authed())showApp();
+})();
+</script>
+</body>
+</html>

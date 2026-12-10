@@ -23,6 +23,6 @@ if (out) {
   const html = tpl
     .replace("__FOTO1__", b64("public/fotos/foto-1.jpg", "image/jpeg")).replace("__FOTO2__", b64("public/fotos/foto-2.jpg", "image/jpeg"))
     .replace("__MUSIC__", b64("public/" + musicFile, musicType))
-    .replace('"__GUEST__"', '""');
+    .replace('"__GUEST__"', '""').replace("__PEOPLE__", "0");
   fs.writeFileSync(out, html);
 }

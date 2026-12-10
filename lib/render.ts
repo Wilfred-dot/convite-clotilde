@@ -4,7 +4,7 @@ import { SITE_URL } from "./config";
 const clean = (s: string) => s.replace(/[^\p{L}\p{N}\s'’-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-export function renderInvite(guest: string, origin: string = SITE_URL): string {
+export function renderInvite(guest: string, origin: string = SITE_URL, people: number = 0): string {
   const name = clean(guest);
   const title = name ? `Convite para ${name} · Clotilde 75 Anos` : "Clotilde · 75 Anos";
   const ogTitle = name ? `${name}, estás convidado(a) para os 75 anos da Clotilde` : "Clotilde celebra 75 anos";
@@ -12,7 +12,8 @@ export function renderInvite(guest: string, origin: string = SITE_URL): string {
   const img = `${origin}/og.jpg`;
   const body = INVITE_HTML
     .replace(/<title>.*?<\/title>/, "")
-    .replace('"__GUEST__"', JSON.stringify(name).replace(/</g, "\\u003c"));
+    .replace('"__GUEST__"', JSON.stringify(name).replace(/</g, "\\u003c"))
+    .replace("__PEOPLE__", String(Math.min(Math.max(Math.floor(people) || 0, 0), 50)));
   return `<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="theme-color" content="#062018">
